@@ -4,6 +4,7 @@ import org.koin.KoinCoreTest
 import org.koin.Simple
 import org.koin.core.logger.Level
 import org.koin.core.qualifier.*
+import org.koin.ext.getFullName
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -32,7 +33,7 @@ class NamingTest : KoinCoreTest(){
 
     @Test
     fun `enum naming`() {
-        assertEquals("mynames.my_string", named(MyNames.MY_STRING).value)
+        assertEquals("${MyNames::class.getFullName().lowercase()}.my_string", named(MyNames.MY_STRING).value)
     }
 
     @Test
